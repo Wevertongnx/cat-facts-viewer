@@ -1,23 +1,33 @@
-import logo from './logo.svg';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 
 function App() {
+  const [fact, setFact] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const fetchCatFact = async () => {
+    setLoading(true);
+    try {
+      const response = await fetch('https://catfact.ninja/fact');
+      const data = await response.json();
+      setFact(data.fact);
+    } catch (error) {
+      setFact('Oops! Something went wrong 😿');
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchCatFact();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>🐱 Cat Facts Viewer</h1>
+      <div className="card">
+        {loading ? <p>Loading... 😺</p> : <p>🐾 Did you know?<br />{fact}</p>}
+      </div>
+      <button onClick={fetchCatFact}>Get Another Fact</button>
     </div>
   );
 }
